@@ -4,7 +4,7 @@ import { signIn } from "./utils/auth";
 
 /**
  * Creating the first API key from the tracing setup is the first thing a new
- * project does. The setup and `/traces/setup` pick their create input from the
+ * project does. The setup picks its create input from the
  * session: the Developer role where key roles are on, no role otherwise. If that input
  * carries a role the server refuses, or leaves a default role it refuses,
  * onboarding breaks while the settings dialog and
@@ -82,6 +82,12 @@ test("Create the first project, then its API key from the tracing setup", async 
 }) => {
   const projectId = await createFirstProject(page, "setup");
 
+  // Old bookmarks of the setup address land on the same setup.
+  await page.goto(`/project/${projectId}/traces/setup`);
+  await expect(page).toHaveURL(
+    new RegExp(`/project/${projectId}/traces(\\?|$)`),
+  );
+
   // Picking a path makes the key for a project without keys; no extra click.
   await page.getByRole("button", { name: "Set up tracing" }).click();
 
@@ -106,15 +112,4 @@ test("Create the first project, then its API key from the tracing setup", async 
   await expect(envLine("LANGFUSE_PUBLIC_KEY")).toContainText(publicKeyValue);
 
   await expectOnboardingKey(publicKeyValue, projectId);
-});
-
-test("Create the first API key from /traces/setup", async ({ page }) => {
-  const projectId = await createFirstProject(page, "setup page");
-
-  await page.goto(`/project/${projectId}/traces/setup`);
-  await page.getByRole("button", { name: "Create new API key" }).click();
-
-  const publicKey = page.getByText(PUBLIC_KEY_PATTERN);
-  await expect(publicKey).toBeVisible();
-  await expectOnboardingKey((await publicKey.innerText()).trim(), projectId);
 });
