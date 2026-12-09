@@ -21,13 +21,13 @@ export function ManualSetupLine({ onAfterClick }: ManualSetupLineProps) {
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <ActionPill
-          text="Get-started guide"
+          text="Read the guide"
           lead={{ icon: BookOpen }}
           href={GET_STARTED_HREF}
           onAfterClick={() => onAfterClick("docs")}
         />
         <ActionPill
-          text="100+ integrations"
+          text="Browse 100+ integrations"
           lead={{ marks: INTEGRATION_LOGOS.map(({ mark }) => mark) }}
           href={INTEGRATIONS_HREF}
           onAfterClick={() => onAfterClick("integrations")}
