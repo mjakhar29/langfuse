@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { apiKeyRoleDisplay } from "@/src/features/apiKey/fns/apiKeyRoleDisplay";
@@ -70,7 +70,16 @@ export function ConnectedTracingSetup({
     capture,
   ]);
 
+  // A path picked before the key list is read makes its key once the list lands.
+  const isKeysPendingOnPick = useRef(false);
+  useEffect(() => {
+    if (!isKeysPendingOnPick.current || keys.status === "loading") return;
+    isKeysPendingOnPick.current = false;
+    if (keys.status === "none") createKeys("pathPick");
+  }, [keys.status, createKeys]);
+
   const createKeysIfNone = () => {
+    if (keys.status === "loading") isKeysPendingOnPick.current = true;
     if (keys.status === "none") createKeys("pathPick");
   };
 
