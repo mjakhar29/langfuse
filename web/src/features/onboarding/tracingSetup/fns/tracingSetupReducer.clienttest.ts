@@ -18,7 +18,7 @@ describe("tracingSetupReducer", () => {
   it("records how the prompt left: copied, opened in a tool, or both", () => {
     const state = run(
       { type: "pickPath", path: "app" },
-      { type: "openIn" },
+      { type: "openInTool" },
       { type: "copyPrompt" },
     );
     expect(state).toMatchObject({

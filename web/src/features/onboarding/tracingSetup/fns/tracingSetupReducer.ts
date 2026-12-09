@@ -48,7 +48,7 @@ export function tracingSetupReducer(
         done: { ...state.done, prompt: true },
         via: { ...state.via, copied: true },
       };
-    case "openIn":
+    case "openInTool":
       return {
         ...state,
         done: { ...state.done, prompt: true },

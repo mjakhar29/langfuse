@@ -125,7 +125,7 @@ export const Playground = meta.story({
             args.actions.onCopyPrompt();
           },
           onOpenIn: (tool, href) => {
-            dispatch({ type: "openIn" });
+            dispatch({ type: "openInTool" });
             setRememberedTool(tool);
             args.actions.onOpenIn(tool, href);
           },
@@ -232,7 +232,7 @@ export const TestWalkthrough = meta.story({
           onPickAgent: (agent) => dispatch({ type: "pickAgent", agent }),
           onCopyPrompt: () => dispatch({ type: "copyPrompt" }),
           onOpenIn: (tool, href) => {
-            dispatch({ type: "openIn" });
+            dispatch({ type: "openInTool" });
             args.actions.onOpenIn(tool, href);
           },
         }}

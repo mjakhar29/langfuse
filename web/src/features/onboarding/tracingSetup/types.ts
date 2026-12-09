@@ -39,7 +39,7 @@ export type TracingSetupAction =
   | { type: "switchPath"; path: SetupPath }
   | { type: "pickAgent"; agent: CodingAgent }
   | { type: "copyPrompt" }
-  | { type: "openIn" }
+  | { type: "openInTool" }
   | { type: "copyInstall" }
   | { type: "copyEnv" };
 

@@ -37,7 +37,7 @@ export function ConnectedTracingSetup({
   const dispatch = (action: TracingSetupAction) =>
     dispatchToStore(projectId, action);
   const state = visit.setup;
-  const { rememberedTool, openIn } = useOpenInAgent(
+  const { rememberedTool, openInTool } = useOpenInAgent(
     projectId,
     tracingSetupPrompt.id,
   );
@@ -128,8 +128,8 @@ export function ConnectedTracingSetup({
             );
         },
         onOpenIn: (tool, href) => {
-          dispatch({ type: "openIn" });
-          openIn(tool, href);
+          dispatch({ type: "openInTool" });
+          openInTool(tool, href);
         },
         onAfterCopyInstall: () => {
           dispatch({ type: "copyInstall" });
