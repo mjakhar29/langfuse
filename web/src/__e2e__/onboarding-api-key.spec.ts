@@ -85,7 +85,7 @@ test("Create the first project, then its API key from the tracing setup", async 
   // Old bookmarks of the setup address land on the same setup.
   await page.goto(`/project/${projectId}/traces/setup`);
   await expect(page).toHaveURL(
-    new RegExp(`/project/${projectId}/traces(\\?|$)`),
+    (url) => url.pathname === `/project/${projectId}/traces`,
   );
 
   // Picking a path makes the key for a project without keys; no extra click.
